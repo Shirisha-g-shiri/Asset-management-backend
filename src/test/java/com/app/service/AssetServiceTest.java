@@ -1,7 +1,6 @@
 package com.app.service;
 
 import com.app.dto.AssetDto;
-import com.app.dto.AssetRespDto;
 import com.app.enums.AdminRole;
 import com.app.enums.AssetStatus;
 import com.app.enums.Role;
@@ -19,10 +18,6 @@ import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
-import org.springframework.data.domain.Page;
-import org.springframework.data.domain.PageImpl;
-import org.springframework.data.domain.PageRequest;
-import org.springframework.data.domain.Pageable;
 
 import java.util.List;
 import java.util.Optional;
@@ -32,7 +27,7 @@ import static org.assertj.core.api.Assertions.assertThatThrownBy;
 import static org.mockito.Mockito.*;
 
 @ExtendWith(MockitoExtension.class)
-public class AssetServiceTest {
+ class AssetServiceTest {
 
     @Mock
     private AssetRepository assetRepository;
@@ -54,7 +49,7 @@ public class AssetServiceTest {
 
 
     @BeforeEach
-    public void sampleData(){
+     void sampleData(){
         asset = new Asset();
         asset.setId(1);
         asset.setAssetNo("ASSET-001");
@@ -90,7 +85,7 @@ public class AssetServiceTest {
     }
 
     @Test
-    public void getAllAssetReturnSomething(){
+     void getAllAssetReturnSomething(){
         when(assetRepository.findAll()).thenReturn(List.of(asset,asset2));
         List<Asset> actualCall = assetService.getAll();
 
@@ -102,18 +97,17 @@ public class AssetServiceTest {
     }
 
     @Test
-    public void getAllAssetReturnEmpty(){
+     void getAllAssetReturnEmpty(){
         when(assetRepository.findAll()).thenReturn(List.of());
         List<Asset> actualCall = assetService.getAll();
 
-        assertThat(actualCall).hasSize(0);
         assertThat(actualCall).isEmpty();
 
         verify(assetRepository, times(1)).findAll();
     }
 
     @Test
-    public void getByIdReturnAsset(){
+     void getByIdReturnAsset(){
         when(assetRepository.findById(1)).thenReturn(Optional.of(asset));
         when(assetRepository.findById(200)).thenReturn(Optional.of(asset2));
 
@@ -126,7 +120,7 @@ public class AssetServiceTest {
     }
 
     @Test
-    public void getByIdReturnEmpty(){
+     void getByIdReturnEmpty(){
         when(assetRepository.findById(2089)).thenReturn(Optional.empty());
 
         assertThatThrownBy(()-> assetService.getById(2089))
@@ -150,7 +144,7 @@ public class AssetServiceTest {
 
 
     @Test
-    public void addAssetReturnAsset(){
+     void addAssetReturnAsset(){
         when(assetCategoryRepository.findById(1)).thenReturn(Optional.of((category)));
         when(adminRepository.getAdminByUserName("john")).thenReturn(admin);
 

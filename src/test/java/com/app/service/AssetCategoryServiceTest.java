@@ -29,7 +29,7 @@ import static org.assertj.core.api.Assertions.assertThatThrownBy;
 import static org.mockito.Mockito.*;
 
 @ExtendWith(MockitoExtension.class)
-public class AssetCategoryServiceTest {
+ class AssetCategoryServiceTest {
     @Mock
     private AssetCategoryRepository assetCategoryRepository;
 
@@ -45,7 +45,7 @@ public class AssetCategoryServiceTest {
     private Admin admin;
 
     @BeforeEach
-    public void sampleData(){
+     void sampleData(){
         category = new AssetCategory();
         category.setId(1);
         category.setName("laptop");
@@ -63,7 +63,7 @@ public class AssetCategoryServiceTest {
     }
 
     @Test
-    public void getAllAssetCategoryReturnSomething(){
+     void getAllAssetCategoryReturnSomething(){
         when(assetCategoryRepository.findAll()).thenReturn(List.of(category));
         List<AssetCategory> actualCall = assetCategoryService.getAll();
 
@@ -74,18 +74,17 @@ public class AssetCategoryServiceTest {
     }
 
     @Test
-    public void getAllAssetCategoryReturnEmpty() {
+     void getAllAssetCategoryReturnEmpty() {
         when(assetCategoryRepository.findAll()).thenReturn(List.of());
         List<AssetCategory> actualCall = assetCategoryService.getAll();
 
-        assertThat(actualCall).hasSize(0);
         assertThat(actualCall).isEmpty();
 
         verify(assetCategoryRepository, times(1)).findAll();
     }
 
     @Test
-    public void getByIdReturnAssetCategory(){
+     void getByIdReturnAssetCategory(){
         when(assetCategoryRepository.findById(1)).thenReturn(Optional.of(category));
 
         AssetCategory actualCall = assetCategoryService.getById(1);
@@ -97,7 +96,7 @@ public class AssetCategoryServiceTest {
     }
 
     @Test
-    public void getByIdReturnEmpty(){
+     void getByIdReturnEmpty(){
         when(assetCategoryRepository.findById(2089)).thenReturn(Optional.empty());
 
         assertThatThrownBy(()-> assetCategoryService.getById(2089))
@@ -108,7 +107,7 @@ public class AssetCategoryServiceTest {
     }
 
     @Test
-    public void getAllWithPagination(){
+     void getAllWithPagination(){
         Pageable pageable = PageRequest.of(0,2);
         Page<AssetCategory> page = new PageImpl<>(List.of(category));
         when(assetCategoryRepository.findAll(pageable)).thenReturn(page);
@@ -120,7 +119,7 @@ public class AssetCategoryServiceTest {
     }
 
     @Test
-    public void addAssetCategoryReturnAsset(){
+     void addAssetCategoryReturnAsset(){
         when(adminRepository.getAdminByUserName("john")).thenReturn(admin);
         when(assetCategoryRepository.save(any(AssetCategory.class))).thenReturn(category);
 

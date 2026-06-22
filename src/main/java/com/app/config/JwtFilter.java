@@ -1,6 +1,7 @@
 package com.app.config;
 
 
+import com.app.expections.ResourceNotFoundException;
 import com.app.service.UserService;
 import com.app.utility.JwtUtility;
 import jakarta.servlet.FilterChain;
@@ -55,7 +56,7 @@ public class JwtFilter extends OncePerRequestFilter {
 
         }
         catch(Exception e){
-            throw new RuntimeException("Token not found..");
+            throw new ResourceNotFoundException("Token not found..");
         }
 
 

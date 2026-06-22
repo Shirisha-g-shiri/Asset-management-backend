@@ -1,9 +1,7 @@
 package com.app.service;
 
-import com.app.dto.AssetDto;
 import com.app.dto.AssetRequestDto;
 import com.app.dto.AssetRequestRespDto;
-import com.app.enums.AdminRole;
 import com.app.enums.AssetStatus;
 import com.app.enums.Status;
 import com.app.expections.ResourceNotFoundException;
@@ -30,7 +28,7 @@ import static org.assertj.core.api.Assertions.assertThatThrownBy;
 import static org.mockito.Mockito.*;
 
 @ExtendWith(MockitoExtension.class)
-public class AssetRequestServiceTest {
+ class AssetRequestServiceTest {
     @Mock
     private AssetRequestRepository assetRequestRepository;
 
@@ -48,7 +46,7 @@ public class AssetRequestServiceTest {
     private Employee employee;
 
     @BeforeEach
-    public void sampleData() {
+     void sampleData() {
         assetRequest = new AssetRequest();
         assetRequest.setId(1);
         assetRequest.setStatus(Status.IN_PROGRESS);
@@ -68,7 +66,7 @@ public class AssetRequestServiceTest {
         employee.setName("john");
     }
     @Test
-    public void getAllWithPagination(){
+     void getAllWithPagination(){
         Pageable pageable = PageRequest.of(0,2);
         Page<AssetRequest> page = new PageImpl<>(List.of(assetRequest));
         when(assetRequestRepository.findAll(pageable)).thenReturn(page);
@@ -81,7 +79,7 @@ public class AssetRequestServiceTest {
 
 
     @Test
-    public void addAssetRequestReturnAsset(){
+     void addAssetRequestReturnAsset(){
         when(assetRepository.findById(1)).thenReturn(Optional.of((asset)));
         when(employeeRepository.findByUserUsername("john")).thenReturn((employee));
 //
@@ -94,7 +92,7 @@ public class AssetRequestServiceTest {
     }
 
     @Test
-    public void getByIdReturnAssetRequest(){
+     void getByIdReturnAssetRequest(){
         when(assetRequestRepository.findById(1)).thenReturn(Optional.of(assetRequest));
 
         AssetRequest actualCall = assetRequestService.getById(1);
@@ -104,7 +102,7 @@ public class AssetRequestServiceTest {
     }
 
     @Test
-    public void getByIdReturnEmpty(){
+     void getByIdReturnEmpty(){
         when(assetRequestRepository.findById(2089)).thenReturn(Optional.empty());
 
         assertThatThrownBy(()-> assetRequestService.getById(2089))
