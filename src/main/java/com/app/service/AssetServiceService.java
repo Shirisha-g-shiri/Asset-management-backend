@@ -38,20 +38,20 @@ public class AssetServiceService {
     public void insert(@Valid AssetServiceDto assetServiceDto, int assetId, String employeeUsername) {
         Asset asset = assetService.getById(assetId);
         Employee employee = employeeService.getByUsername(employeeUsername);
-        com.app.model.AssetService assetServiceModel = assetServiceMapper.mapDtoToEntity(assetServiceDto);
-        assetServiceModel.setStatus(Status.IN_PROGRESS);
-        assetServiceModel.setAsset(asset);
-        assetServiceModel.setEmployee(employee);
-        assetServiceRepository.save(assetServiceModel);
+        com.app.model.AssetService assetService = assetServiceMapper.mapDtoToEntity(assetServiceDto);
+        assetService.setStatus(Status.IN_PROGRESS);
+        assetService.setAsset(asset);
+        assetService.setEmployee(employee);
+        assetServiceRepository.save(assetService);
     }
 
     public void update(Status status, int assetServiceId, String adminUsername) {
-        AssetService assetServiceModel = getById(assetServiceId);
+        AssetService assetService = getById(assetServiceId);
         User user =userService.getByUsername(adminUsername);
         Admin admin = adminService.getAdminByUserName(user);
-        assetServiceModel.setStatus(status);
-        assetServiceModel.setAdmin(admin);
-        assetServiceRepository.save(assetServiceModel);
+        assetService.setStatus(status);
+        assetService.setAdmin(admin);
+        assetServiceRepository.save(assetService);
     }
 
     public AssetService getById(int id) {
