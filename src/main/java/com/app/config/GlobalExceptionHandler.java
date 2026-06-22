@@ -24,14 +24,11 @@ import java.util.Map;
 @AllArgsConstructor
 public class GlobalExceptionHandler {
 
-//    static{
-//        System.out.println("i m in global exception handler!!");
-//    }
+
 
     private static final Logger logger = LoggerFactory.getLogger(GlobalExceptionHandler.class);
     private ResponseUtility responseUtility;
 
-    //handler method
     @ExceptionHandler(ResourceNotFoundException.class)
     public ResponseEntity<ResponseUtility> handleResourceNotFoundException(
             ResourceNotFoundException e
@@ -60,10 +57,7 @@ public class GlobalExceptionHandler {
     }
 
 
-    //FILE UPLOAD
 
-
-    // FileNotFoundException
     @ExceptionHandler(FileNotFoundException.class)
     public ResponseEntity<ResponseUtility> handleFileNotFoundException(
             FileNotFoundException e
@@ -74,7 +68,6 @@ public class GlobalExceptionHandler {
                 .body(responseUtility);
     }
 
-    // IOException
     @ExceptionHandler(IOException.class)
     public ResponseEntity<ResponseUtility> handleIOException(
             IOException e
@@ -85,7 +78,6 @@ public class GlobalExceptionHandler {
                 .body(responseUtility);
     }
 
-    //FileInvalidExtensionException
     @ExceptionHandler(FileInvalidExtensionException.class)
     public ResponseEntity<ResponseUtility> handleFileInvalidExtensionException(
             FileInvalidExtensionException e

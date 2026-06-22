@@ -25,11 +25,10 @@ public class AssetMapper {
         long totalElements =  pages.getTotalElements();
         int totalPages = pages.getTotalPages();
         List<Asset> list = pages.getContent();
-        AssetRespDto dto = new AssetRespDto(
+        return new AssetRespDto(
                 totalElements,
                 totalPages,
                 list
         );
-        return dto;
     }
 }

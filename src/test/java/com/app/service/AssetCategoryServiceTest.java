@@ -2,14 +2,10 @@ package com.app.service;
 
 import com.app.dto.AssetCategoryDto;
 import com.app.dto.AssetCategoryRespDto;
-import com.app.dto.AssetDto;
-import com.app.dto.AssetRespDto;
 import com.app.enums.AdminRole;
-import com.app.enums.AssetStatus;
 import com.app.enums.Role;
 import com.app.expections.ResourceNotFoundException;
 import com.app.model.Admin;
-import com.app.model.Asset;
 import com.app.model.AssetCategory;
 import com.app.model.User;
 import com.app.repository.AdminRepository;

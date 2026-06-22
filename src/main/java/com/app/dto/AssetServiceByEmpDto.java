@@ -1,6 +1,5 @@
 package com.app.dto;
 
-import com.app.enums.AllocationStatus;
 import com.app.enums.Status;
 
 public record AssetServiceByEmpDto(

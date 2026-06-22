@@ -1,12 +1,10 @@
 package com.app.model;
 
 import com.app.enums.AllocationStatus;
-import com.app.enums.Status;
 import jakarta.persistence.*;
 import lombok.Getter;
 import lombok.Setter;
 import org.hibernate.annotations.CreationTimestamp;
-import org.hibernate.annotations.UpdateTimestamp;
 
 import java.time.Instant;
 

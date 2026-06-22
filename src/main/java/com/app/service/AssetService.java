@@ -35,7 +35,6 @@ import java.nio.file.StandardCopyOption;
 public class AssetService {
     private final AssetMapper assetMapper;
     private final AssetRepository assetRepository;
-//    private final AssetCategoryService assetCategoryService;
     private final AdminService adminService;
     private final AssetCategoryRepository assetCategoryRepository;
     private final AdminRepository adminRepository;
@@ -125,9 +124,7 @@ public class AssetService {
     }
 
 
-//    public List<Asset> getAllByCategory(int assetCategoryId) {
-//        return assetRepository.findByAssetCategoryId(assetCategoryId);
-//    }
+
 
     public void upload(String username, int assetId, MultipartFile file) throws IOException{
         // Fetch admin by given username

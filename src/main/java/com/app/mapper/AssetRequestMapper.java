@@ -14,12 +14,11 @@ public class AssetRequestMapper {
         long totalElements =  pages.getTotalElements();
         int totalPages = pages.getTotalPages();
         List<AssetRequest> list = pages.getContent();
-        AssetRequestRespDto dto = new AssetRequestRespDto(
+        return new AssetRequestRespDto(
                 totalElements,
                 totalPages,
                 list
         );
-        return dto;
     }
 
     public static AssetRequest mapDtoToEntity(AssetRequestDto assetRequestDto) {

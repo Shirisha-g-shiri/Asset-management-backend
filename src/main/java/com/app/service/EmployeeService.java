@@ -84,8 +84,7 @@ public class EmployeeService {
 
 
     public List<EmployeeDto> getAllWithAsset() {
-        List<EmployeeDto> list =  employeeRepository.getAllWithAsset();
-        return list;
+        return employeeRepository.getAllWithAsset();
     }
 
     public AdminStatDto getCombinedStats(String username) {

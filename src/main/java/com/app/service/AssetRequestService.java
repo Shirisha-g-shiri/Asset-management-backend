@@ -44,40 +44,6 @@ public class AssetRequestService {
         return assetRequest;
     }
 
-// triggers are used to affect stock in asset table BEFORE INSERT TRIGGER
-//    DELIMITER $$
-//
-//    CREATE TRIGGER asset_stock_check
-//    BEFORE INSERT ON asset_request
-//    FOR EACH ROW
-//            BEGIN
-//    DECLARE v_stock INT;
-//
-//    SELECT stock
-//    INTO v_stock
-//    FROM asset
-//    WHERE id = NEW.asset_id;
-//
-//    IF v_stock <= 0 THEN
-//    SIGNAL SQLSTATE '45000'
-//    SET MESSAGE_TEXT = 'Asset is out of stock';
-//    END IF;
-//    END$$
-//
-
-//
-//      AFTER INSERT TRIGGER
-//    DELIMITER $$
-//
-//    CREATE TRIGGER reduce_asset_stock
-//    AFTER INSERT ON asset_request
-//    FOR EACH ROW
-//            BEGIN
-//    UPDATE asset
-//    SET stock = stock - 1
-//    WHERE id = NEW.asset_id;
-//    END$$
-
     public AssetRequest getById(int requestId) {
         return assetRequestRepository.findById(requestId)
                 .orElseThrow(()-> new ResourceNotFoundException("Invalid Asset Request Id !!"));
@@ -118,24 +84,6 @@ public class AssetRequestService {
         Page<AssetRequest> pages =  assetRequestRepository.getAllInProgressByAdmin(pageable);
         return AssetRequestMapper.mapEntityTODto(pages);
     }
-
-    //    IF THE REQUEST GETS REJECTED -> STOCK GETS ADDED
-    //    DELIMITER $$
-    //
-    //    CREATE TRIGGER increase_stock_on_rejection
-    //    AFTER UPDATE ON asset_request
-    //    FOR EACH ROW
-    //            BEGIN
-    //    IF OLD.status <> 'REJECTED'
-    //    AND NEW.status = 'REJECTED' THEN
-    //
-    //    UPDATE asset
-    //    SET stock = stock + 1
-    //    WHERE id = NEW.asset_id;
-    //
-    //    END IF;
-    //    END$$
-    //
 
 
 }

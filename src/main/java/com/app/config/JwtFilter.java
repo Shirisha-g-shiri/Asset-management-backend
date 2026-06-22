@@ -27,7 +27,6 @@ public class JwtFilter extends OncePerRequestFilter {
 
     @Override
     protected void doFilterInternal(HttpServletRequest request, HttpServletResponse response, FilterChain filterChain) throws ServletException, IOException {
-        /// intercept the token , validate it or else throw an exception
 
         final String authorizationHeader = request.getHeader("Authorization");
 
@@ -35,12 +34,9 @@ public class JwtFilter extends OncePerRequestFilter {
         String jwt = null;
         try {
             if (authorizationHeader != null && authorizationHeader.startsWith("Bearer ")) {
-                // Extract the username and token
-                jwt = authorizationHeader.substring(7); //this is the token
+                jwt = authorizationHeader.substring(7);
                 username = jwtUtility.extractUsername(jwt); // this is the username
             }
-            // Validate
-            // Ensure user is not loggedIn
             if (username != null && SecurityContextHolder.getContext().getAuthentication() == null) {
 
                 UserDetails userDetails = userService.loadUserByUsername(username);
@@ -59,8 +55,7 @@ public class JwtFilter extends OncePerRequestFilter {
 
         }
         catch(Exception e){
-//            throw new RuntimeException("Token not found..");
-            System.out.println(e);
+            throw new RuntimeException("Token not found..");
         }
 
 

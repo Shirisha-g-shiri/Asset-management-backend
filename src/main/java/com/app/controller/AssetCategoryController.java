@@ -2,8 +2,6 @@ package com.app.controller;
 
 import com.app.dto.AssetCategoryDto;
 import com.app.dto.AssetCategoryRespDto;
-import com.app.dto.AssetDto;
-import com.app.model.Asset;
 import com.app.model.AssetCategory;
 import com.app.service.AssetCategoryService;
 import jakarta.validation.Valid;

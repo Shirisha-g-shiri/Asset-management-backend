@@ -15,12 +15,11 @@ public class AssetAllocationMapper {
         long totalElements =  pages.getTotalElements();
         int totalPages = pages.getTotalPages();
         List<AssetAllocation> list = pages.getContent();
-        AssetAllocationRespDto dto = new AssetAllocationRespDto(
+        return new AssetAllocationRespDto(
                 totalElements,
                 totalPages,
                 list
         );
-        return dto;
     }
 
     public AssetAllocation mapDtoToEntity(AssetAllocationDto assetAllocationDto) {

@@ -18,12 +18,11 @@ public class AssetCategoryMapper {
         long totalElements =  pages.getTotalElements();
         int totalPages = pages.getTotalPages();
         List<AssetCategory> list = pages.getContent();
-        AssetCategoryRespDto dto = new AssetCategoryRespDto(
+        return new AssetCategoryRespDto(
                 totalElements,
                 totalPages,
                 list
         );
-        return dto;
     }
 
     public static AssetCategory mapDtoToEntity(@Valid AssetCategoryDto assetCategoryDto) {

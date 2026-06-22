@@ -7,7 +7,6 @@ import com.app.service.EmployeeService;
 import lombok.AllArgsConstructor;
 import org.springframework.web.bind.annotation.*;
 
-import java.security.Principal;
 
 @RestController
 @AllArgsConstructor

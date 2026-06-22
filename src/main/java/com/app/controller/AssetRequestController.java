@@ -2,7 +2,6 @@ package com.app.controller;
 
 import com.app.dto.AssetRequestDto;
 import com.app.dto.AssetRequestRespDto;
-import com.app.model.AssetRequest;
 import com.app.service.AssetRequestService;
 import jakarta.validation.Valid;
 import lombok.AllArgsConstructor;

@@ -81,7 +81,6 @@ public class AuthController {
     public void changePassword(@Valid @RequestBody ChangePasswordDto changePasswordDto , Principal principal){
         String employeeUsername = principal.getName();
         employeeService.changePassword(changePasswordDto,employeeUsername);
-//        return ResponseEntity.ok("Password changed successfully");
     }
 
 

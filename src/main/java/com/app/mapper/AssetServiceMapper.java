@@ -16,12 +16,11 @@ public class AssetServiceMapper {
         long totalElements =  pages.getTotalElements();
         int totalPages = pages.getTotalPages();
         List<AssetService> list = pages.getContent();
-        AssetServiceRespDto dto = new AssetServiceRespDto(
+        return new AssetServiceRespDto(
                 totalElements,
                 totalPages,
                 list
         );
-        return dto;
     }
 
     public com.app.model.AssetService mapDtoToEntity(@Valid AssetServiceDto assetServiceDto) {
